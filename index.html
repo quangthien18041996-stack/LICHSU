@@ -1494,8 +1494,8 @@
                 summary: "",
                 quangTrungRole: "",
                 members: "",
-                audioData: null,
-                posterAudio: "images/poster_audio_group_3.mp3",
+                audioData: "images/poster_audio_group_3.mp3?v=1786",
+                posterAudio: "images/poster_audio_group_3.mp3?v=1786",
                 posterImg: "images/hero_slide_4.jpg?v=epic",
                 status: "draft",
                 teacherFeedback: "",
@@ -2148,6 +2148,10 @@ function switchTab(tabId) {
                             }
                         }
                     }
+                    // Đảm bảo Nhóm 3 luôn có bản ghi âm chính thức mới được cập nhật
+                    if (!GROUPS_DATA[3].audioData || GROUPS_DATA[3].audioData === 'null') {
+                        GROUPS_DATA[3].audioData = "images/poster_audio_group_3.mp3?v=1786";
+                    }
                 }
             } catch (e) {
                 console.warn("Could not load from localStorage:", e);
@@ -2606,7 +2610,7 @@ function switchTab(tabId) {
                                     </div>
                                 </div>
                                 <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono font-bold shrink-0">HD Audio</span>
-                                <audio id="audio-poster-${i}" src="${g.serverAudio || g.audioData}" preload="none"></audio>
+                                <audio id="audio-poster-${i}" src="${g.serverAudio || g.audioData || g.posterAudio || `images/poster_audio_group_${i}.mp3`}" preload="none"></audio>
                             </div>
                         </div>
 
@@ -3809,7 +3813,7 @@ Poster Triển Lãm Lịch Sử và Mã QR của nhóm đã được tạo hoàn
                         g.summary = "";
                         g.quangTrungRole = "";
                         g.members = "";
-                        g.audioData = null;
+                        g.audioData = (i === 3) ? "images/poster_audio_group_3.mp3?v=1786" : null;
                         g.status = "draft";
                         g.teacherFeedback = "";
                         g.score = 0;
