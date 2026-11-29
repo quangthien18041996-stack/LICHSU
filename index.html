@@ -1455,8 +1455,8 @@
                 summary: "",
                 quangTrungRole: "",
                 members: "",
-                audioData: null,
-                posterAudio: "images/poster_audio_group_2.mp3",
+                audioData: "images/poster_audio_group_2.mp3?v=1785",
+                posterAudio: "images/poster_audio_group_2.mp3?v=1785",
                 posterImg: "images/hero_slide_2.jpg?v=epic",
                 status: "draft",
                 teacherFeedback: "",
@@ -2148,9 +2148,12 @@ function switchTab(tabId) {
                             }
                         }
                     }
-                    // Đảm bảo các nhóm đã có bản ghi âm chính thức mới được cập nhật
+                    // Đảm bảo cả 4 nhóm đều có bản ghi âm chính thức mới được cập nhật
                     if (!GROUPS_DATA[1].audioData || GROUPS_DATA[1].audioData === 'null') {
                         GROUPS_DATA[1].audioData = "images/poster_audio_group_1.mp3?v=1771";
+                    }
+                    if (!GROUPS_DATA[2].audioData || GROUPS_DATA[2].audioData === 'null') {
+                        GROUPS_DATA[2].audioData = "images/poster_audio_group_2.mp3?v=1785";
                     }
                     if (!GROUPS_DATA[3].audioData || GROUPS_DATA[3].audioData === 'null') {
                         GROUPS_DATA[3].audioData = "images/poster_audio_group_3.mp3?v=1786";
@@ -3821,6 +3824,7 @@ Poster Triển Lãm Lịch Sử và Mã QR của nhóm đã được tạo hoàn
                         g.members = "";
                         const defaultGroupAudios = {
                             1: "images/poster_audio_group_1.mp3?v=1771",
+                            2: "images/poster_audio_group_2.mp3?v=1785",
                             3: "images/poster_audio_group_3.mp3?v=1786",
                             4: "images/poster_audio_group_4.mp3?v=1789"
                         };
